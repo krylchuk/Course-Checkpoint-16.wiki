@@ -71,6 +71,99 @@ Las solicitudes POST se utilizan en diversas situaciones, algunas de las más co
 * **Limitaciones en el Tamaño de los Datos:** Las URLs tienen un límite de longitud, por lo que los datos enviados a través de GET pueden ser truncados si son demasiado largos. POST no tiene esta limitación, lo que permite enviar grandes cantidades de datos sin problemas.
 * **Incorrecto Manejo de Operaciones Críticas:** Para operaciones que deberían crear o modificar recursos en el servidor, utilizar GET en lugar de POST puede llevar a errores en el procesamiento y a una manipulación incorrecta de los datos, lo que podría comprometer la integridad de la aplicación.
 
+## Ejemplo de utilización de solicitud POST
+```
+
+import React, { Component } from 'react';
+import axios from 'axios';
+
+export default class Login extends Component {
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      email: "",
+      password: "",
+      errorMessage: ""
+    };
+
+    // Aseguramos que el contexto de 'this' se mantenga en los métodos
+    this.handleInputChange = this.handleInputChange.bind(this);
+    this.handleFormSubmit = this.handleFormSubmit.bind(this);
+  }
+
+  // Método para manejar cambios en los campos del formulario
+  handleInputChange(event) {
+    this.setState({
+      [event.target.name]: event.target.value,
+      errorMessage: ""  // Limpiar el mensaje de error cuando se cambia un campo
+    });
+  }
+
+  // Método para manejar el envío del formulario
+  handleFormSubmit(event) {
+    event.preventDefault();  // Prevenir el comportamiento por defecto del formulario
+
+    axios.post("https://api.devcamp.space/sessions",
+      {
+        client: {
+          email: this.state.email,
+          password: this.state.password
+        }
+      },
+      { withCredentials: true }
+    ).then(response => {
+      if (response.data.status === "created") {
+        this.props.onAuthSuccess();  // Llamada a la función de autenticación exitosa
+      } else {
+        this.setState({
+          errorMessage: "Email o contraseña incorrectos"
+        });
+        this.props.onAuthFailure();  // Llamada a la función de autenticación fallida
+      }
+    }).catch(error => {
+      this.setState({
+        errorMessage: "Ha ocurrido un error. Inténtalo de nuevo."
+      });
+      this.props.onAuthFailure();  // Llamada a la función de autenticación fallida
+    });
+  }
+
+  render() {
+    return (
+      <div>
+        <h1>Inicia sesión para acceder a tu panel</h1>
+
+        {this.state.errorMessage && <div style={{ color: 'red' }}>{this.state.errorMessage}</div>}
+        
+        <form onSubmit={this.handleFormSubmit}>
+          <input 
+            type="email"
+            name="email"
+            placeholder="Correo electrónico"
+            value={this.state.email}
+            onChange={this.handleInputChange} 
+          />
+
+          <input 
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            value={this.state.password}
+            onChange={this.handleInputChange} 
+          />
+        
+          <div>
+            <button type="submit">Iniciar sesión</button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+}
+```
+Este componente Login en React maneja el proceso de inicio de sesión. Incluye la gestión del estado del formulario, el envío de datos a través de axios, y la actualización del estado basado en la respuesta del servidor. Además, muestra mensajes de error en caso de problemas durante la autenticación. La implementación asegura que la experiencia del usuario sea fluida y manejada correctamente.
+
 # 3. ¿Cuáles son algunas cosas que puede hacer para prepararse para las entrevistas de trabajo? 
 
 Para prepararse adecuadamente para una entrevista de trabajo como Full Stack Developer, es fundamental abordar una serie de áreas clave que abarcan tanto conocimientos técnicos como habilidades prácticas y de comunicación. 
