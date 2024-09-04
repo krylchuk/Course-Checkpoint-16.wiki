@@ -61,9 +61,9 @@ Para esto la función `render()` devuelve un operador ternario en el que hay una
 
 La función `paginasAutorizadas()` devuelve una lista de todas rutas, las que queremos proteger. En este caso, las rutas de gestión, estadística y ajustes serán visibles solo para los usuarios administradores.
 
-# 2. ¿Qué es una solicitud POST? responde que es, para que sirve, cuando las utilizaremos, riesgos de usarla y no usarla
+# 2. ¿Qué es una solicitud `POST`? responde que es, para que sirve, cuando las utilizaremos, riesgos de usarla y no usarla
 
-Una solicitud POST – es una solicitud de API la que hacemos para enviar datos al servidor.
+Una solicitud `POST` – es una solicitud de API la que hacemos para enviar datos al servidor.
 
 ### Para qué sirve
 
@@ -75,11 +75,11 @@ Cuando necesitamos crear una nueva publicación de blog, registrar un nuevo usua
 
 ### Riesgos de usarla y no usarla
 
-* Riesgos de usar una solicitud POST  consiste en qué datos enviados pueden ser robados, si no se utiliza conexión segura, por ejemplo  HTTPS. También si hay gran cantidad de solicitudes al mismo tiempo esto puedes sobrecargar el servidor, especialmente cuando las solicitudes contienen grandes cantidades de datos.
+* Riesgos de usar una solicitud `POST`  consiste en qué datos enviados pueden ser robados, si no se utiliza conexión segura, por ejemplo  HTTPS. También si hay gran cantidad de solicitudes al mismo tiempo esto puedes sobrecargar el servidor, especialmente cuando las solicitudes contienen grandes cantidades de datos.
 
-* El riesgo de no usar solicitud POST consiste en usar GET en vez de POST. Esto provoca  bastante problemas, como por ejemplo cuando enviamos información personal o contraseñas finalmente  estos datos se van a mostrar en la URL. Si utilizamos GET para operaciones que  crean o modifican datos en el servidor, puede provocar errores y mal funcionamiento de aplicación.
+* El riesgo de no usar solicitud `POST` consiste en usar `GET` en vez de `POST`. Esto provoca  bastante problemas, como por ejemplo cuando enviamos información personal o contraseñas finalmente  estos datos se van a mostrar en la URL. Si utilizamos `GET` para operaciones que  crean o modifican datos en el servidor, puede provocar errores y mal funcionamiento de aplicación.
 
-### Ejemplo de solicitud POST usando Axios
+### Ejemplo de solicitud `POST` usando `Axios`
 
 ```
 import React, { Component } from 'react';
